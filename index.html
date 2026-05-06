@@ -1,320 +1,390 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rumah Tradisional Soppeng – Tur Virtual</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artikel Rumah Adat Soppeng – Virtual Tour, Model 3D, dan Video Drone</title>
 
-  <style>
-    @keyframes pageEnter {
-      from { opacity: 0; transform: translateY(35px) scale(0.98); filter: blur(3px); }
-      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-    }
+<script src="https://cdn.tailwindcss.com"></script>
 
-    @keyframes pageLeave {
-      from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-      to { opacity: 0; transform: translateY(-35px) scale(0.98); filter: blur(3px); }
-    }
+<style>
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(35px) scale(0.98); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
 
-    .page-transition { animation: pageEnter 650ms ease both; }
-    .page-transition.is-leaving { animation: pageLeave 450ms ease both; }
+@keyframes pageLeave {
+  from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-35px) scale(0.98); filter: blur(3px); }
+}
 
-    .page-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 24, 27, 0);
-      pointer-events: none;
-      transition: background 450ms ease;
-      z-index: 9999;
-    }
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    .page-overlay.is-active { background: rgba(24, 24, 27, 0.22); }
+@keyframes softZoom {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
 
-    .pressable {
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
+.page-transition {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: pageEnter 650ms ease both;
+}
 
-    .pressable:active { transform: scale(0.97); }
+.page-transition.is-leaving {
+  animation: pageLeave 450ms ease both;
+}
 
-    body.menu-open { overflow: hidden; }
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 450ms ease;
+  z-index: 9999;
+}
 
-    .side-menu {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 300px;
-      height: 100vh;
-      padding: 110px 24px 24px;
-      background: #f7f1e8;
-      border-right: 1px solid rgba(245, 158, 11, 0.35);
-      box-shadow: 20px 0 50px rgba(120, 53, 15, 0.12);
-      transform: translateX(-100%);
-      transition: transform 350ms ease;
-      z-index: 48;
-      overflow-y: auto;
-    }
+.page-overlay.is-active {
+  background: rgba(24, 24, 27, 0.08);
+}
 
-    .side-menu.open { transform: translateX(0); }
+header { animation: fadeSlideUp 650ms ease both; }
+main { animation: fadeSlideUp 850ms ease both; animation-delay: 120ms; }
+footer { animation: fadeSlideUp 900ms ease both; animation-delay: 180ms; }
+.article-card, .box, figure { animation: softZoom 800ms ease both; }
 
-    .menu-link {
-      display: block;
-      padding: 14px 16px;
-      border-radius: 14px;
-      transition: background 250ms ease, color 250ms ease, transform 250ms ease;
-    }
+.pressable { transition: transform 180ms ease, box-shadow 180ms ease; }
+.pressable:active { transform: scale(0.97); }
+body.menu-open { overflow: hidden; }
 
-    .menu-link:hover {
-      background: #fef3c7;
-      color: #92400e;
-      transform: translateX(4px);
-    }
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  padding: 110px 24px 24px;
+  background: #f7f1e8;
+  border-right: 1px solid rgba(180, 83, 9, 0.25);
+  box-shadow: 20px 0 50px rgba(120, 53, 15, 0.15);
+  transform: translateX(-100%);
+  transition: transform 350ms ease;
+  z-index: 48;
+  overflow-y: auto;
+}
+.side-menu.open { transform: translateX(0); }
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 350ms ease;
+  z-index: 40;
+}
+.menu-backdrop.open { background: rgba(24, 24, 27, 0.25); pointer-events: auto; }
+.menu-link {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: #3f3f46;
+  transition: 250ms ease;
+}
+.menu-link:hover { background: #fef3c7; color: #92400e; transform: translateX(4px); }
 
-    .menu-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 24, 27, 0);
-      pointer-events: none;
-      transition: background 350ms ease;
-      z-index: 40;
-    }
+.content h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #92400e;
+  border-bottom: 4px solid #b45309;
+  padding-bottom: 10px;
+  margin-top: 45px;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+.content h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #b45309;
+  border-left: 6px solid #b45309;
+  padding-left: 14px;
+  margin-top: 30px;
+  margin-bottom: 12px;
+}
+.content h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #78350f;
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+.content p {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  margin-bottom: 16px;
+  color: #27272a;
+  text-align: justify;
+}
+.content ul, .content ol {
+  margin-left: 24px;
+  margin-bottom: 18px;
+}
+.content ul { list-style-type: disc; }
+.content ol { list-style-type: decimal; }
+.content li {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 6px;
+}
+.box, .article-card {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-left: 6px solid #b45309;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 18px 0;
+  color: #451a03;
+}
+.article-card p { color: #451a03; margin-bottom: 0; }
+.references li { word-break: break-word; }
 
-    .menu-backdrop.open {
-      background: rgba(24, 24, 27, 0.22);
-      pointer-events: auto;
-    }
 
-    .carousel-container {
-      position: relative;
-      height: 430px;
-      overflow: hidden;
-    }
+/* Card carousel pada bagian hero */
+.hero-carousel-wrap {
+  position: relative;
+  max-width: 760px;
+  margin: 34px auto 0;
+}
 
-    .carousel-card {
-      position: absolute;
-      top: 25px;
-      left: 50%;
-      width: 340px;
-      min-height: 350px;
-      padding: 28px;
-      border-radius: 30px;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      background: rgba(255, 255, 255, 0.96);
-      color: #18181b;
-      text-decoration: none;
-      box-shadow: 0 18px 45px rgba(120, 53, 15, 0.10);
-      transition:
-        transform 550ms cubic-bezier(.22, 1, .36, 1),
-        opacity 550ms ease,
-        filter 550ms ease,
-        box-shadow 550ms ease,
-        border-color 550ms ease;
-    }
+.hero-carousel-container {
+  position: relative;
+  height: 310px;
+  overflow: hidden;
+}
 
-    .carousel-card h4 {
-      margin-top: 22px;
-      margin-bottom: 14px;
-      font-size: 22px;
-      font-weight: 800;
-    }
+.hero-carousel-card {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 300px;
+  min-height: 250px;
+  padding: 24px;
+  border-radius: 28px;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  background: rgba(255, 255, 255, 0.95);
+  color: #18181b;
+  text-decoration: none;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 550ms cubic-bezier(.22, 1, .36, 1),
+    opacity 550ms ease,
+    filter 550ms ease,
+    box-shadow 550ms ease,
+    border-color 550ms ease;
+}
 
-    .carousel-card p {
-      color: #52525b;
-      line-height: 1.8;
-      font-size: 14px;
-    }
+.hero-carousel-card .icon-box {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #fef3c7;
+  font-size: 30px;
+  transition: transform 300ms ease, background 300ms ease;
+}
 
-    .carousel-card span {
-      display: inline-flex;
-      margin-top: 28px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: #b45309;
-      color: white;
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform 300ms ease, background 300ms ease;
-    }
+.hero-carousel-card h4 {
+  margin-top: 18px;
+  margin-bottom: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #18181b;
+}
 
-    .carousel-card .icon-box {
-      width: 58px;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 18px;
-      background: #fef3c7;
-      font-size: 30px;
-      transition: transform 300ms ease, background 300ms ease;
-    }
+.hero-carousel-card p {
+  color: #52525b;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 0;
+  text-align: left;
+}
 
-    .carousel-card.is-active {
-      transform: translateX(-50%) scale(1);
-      opacity: 1;
-      z-index: 5;
-      filter: blur(0);
-      box-shadow: 0 25px 65px rgba(120, 53, 15, 0.22);
-      border-color: #d97706;
-    }
+.hero-carousel-card span {
+  display: inline-flex;
+  margin-top: 20px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  background: #b45309;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 300ms ease, background 300ms ease;
+}
 
-    .carousel-card:hover {
-      transform: translateX(-50%) scale(1.04);
-      box-shadow: 0 32px 80px rgba(120, 53, 15, 0.28);
-      border-color: #b45309;
-    }
+.hero-carousel-card.is-active {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  z-index: 5;
+  filter: blur(0);
+  border-color: #f59e0b;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.35);
+}
 
-    .carousel-card.is-left {
-      transform: translateX(-145%) scale(0.82) rotateY(10deg);
-      opacity: 0.62;
-      z-index: 3;
-      filter: blur(0.5px);
-    }
+.hero-carousel-card.is-left {
+  transform: translateX(-138%) scale(0.82) rotateY(10deg);
+  opacity: 0.72;
+  z-index: 3;
+  filter: blur(0.4px);
+}
 
-    .carousel-card.is-right {
-      transform: translateX(45%) scale(0.82) rotateY(-10deg);
-      opacity: 0.62;
-      z-index: 3;
-      filter: blur(0.5px);
-    }
+.hero-carousel-card.is-right {
+  transform: translateX(38%) scale(0.82) rotateY(-10deg);
+  opacity: 0.72;
+  z-index: 3;
+  filter: blur(0.4px);
+}
 
-    .carousel-card.is-hidden {
-      transform: translateX(-50%) scale(0.65);
-      opacity: 0;
-      z-index: 1;
-      pointer-events: none;
-      filter: blur(3px);
-    }
+.hero-carousel-card.is-hidden {
+  transform: translateX(-50%) scale(0.65);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(3px);
+}
 
-    .carousel-card:hover .icon-box {
-      transform: scale(1.12) rotate(4deg);
-      background: #fde68a;
-    }
+.hero-carousel-card:hover .icon-box {
+  transform: scale(1.12) rotate(4deg);
+  background: #fde68a;
+}
 
-    .carousel-card:hover span {
-      background: #92400e;
-      transform: translateY(-3px);
-    }
+.hero-carousel-card:hover span {
+  background: #92400e;
+  transform: translateY(-3px);
+}
 
-    @media (max-width: 768px) {
-      .carousel-container { height: 400px; }
-      .carousel-card { width: 280px; min-height: 345px; }
-      .carousel-card.is-left { transform: translateX(-122%) scale(0.75); }
-      .carousel-card.is-right { transform: translateX(22%) scale(0.75); }
+.hero-carousel-card.is-active:hover {
+  transform: translateX(-50%) scale(1.04);
+}
 
-      #prevCard,
-      #nextCard {
-        width: 48px;
-        height: 48px;
-        font-size: 20px;
-      }
+.hero-carousel-card.is-left:hover {
+  transform: translateX(-138%) scale(0.86) rotateY(10deg);
+  opacity: 0.86;
+}
 
-      #prevCard { left: -4px; }
-      #nextCard { right: -4px; }
-    }
+.hero-carousel-card.is-right:hover {
+  transform: translateX(38%) scale(0.86) rotateY(-10deg);
+  opacity: 0.86;
+}
 
-    @media (max-width: 640px) {
-      .side-menu {
-        width: 260px;
-        padding: 105px 20px 24px;
-      }
+.hero-card-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  height: 52px;
+  width: 52px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  color: #92400e;
+  font-size: 26px;
+  font-weight: 800;
+  transition: transform 250ms ease, background 250ms ease, color 250ms ease;
+}
 
-      .carousel-container { height: 380px; }
+.hero-card-arrow:hover {
+  background: #fef3c7;
+  color: #78350f;
+}
 
-      .carousel-card {
-        width: 260px;
-        min-height: 320px;
-        top: 15px;
-        padding: 20px;
-      }
+.hero-card-arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
 
-      .carousel-card h4 {
-        font-size: 18px;
-        margin-top: 16px;
-        margin-bottom: 10px;
-      }
+#prevHeroCard { left: 0; }
+#nextHeroCard { right: 0; }
 
-      .carousel-card p {
-        font-size: 13px;
-        line-height: 1.6;
-      }
-    }
+@media (max-width: 768px) {
+  .hero-carousel-wrap { max-width: 100%; }
+  .hero-carousel-container { height: 300px; }
+  .hero-carousel-card {
+    width: 260px;
+    min-height: 245px;
+    padding: 20px;
+  }
+  .hero-carousel-card.is-left { transform: translateX(-122%) scale(0.76); }
+  .hero-carousel-card.is-right { transform: translateX(22%) scale(0.76); }
+  .hero-carousel-card.is-left:hover { transform: translateX(-122%) scale(0.8) rotateY(8deg); }
+  .hero-carousel-card.is-right:hover { transform: translateX(22%) scale(0.8) rotateY(-8deg); }
+  .hero-card-arrow { height: 44px; width: 44px; font-size: 20px; }
+  #prevHeroCard { left: 4px; }
+  #nextHeroCard { right: 4px; }
+}
 
-    @media (max-width: 480px) {
-      .carousel-container { height: 360px; }
+@media (max-width: 480px) {
+  .hero-carousel-container { height: 285px; }
+  .hero-carousel-card {
+    width: 235px;
+    min-height: 235px;
+    padding: 18px;
+  }
+  .hero-carousel-card h4 { font-size: 17px; }
+  .hero-carousel-card p { font-size: 12px; line-height: 1.55; }
+  .hero-carousel-card span { font-size: 11px; padding: 7px 10px; }
+  .hero-carousel-card .icon-box { width: 46px; height: 46px; font-size: 22px; }
+}
 
-      .carousel-card {
-        width: 240px;
-        min-height: 300px;
-        top: 10px;
-        padding: 16px;
-      }
-
-      .carousel-card h4 { font-size: 16px; }
-      .carousel-card p { font-size: 12px; }
-
-      .carousel-card span {
-        font-size: 11px;
-        padding: 6px 10px;
-      }
-
-      .carousel-card .icon-box {
-        width: 45px;
-        height: 45px;
-        font-size: 20px;
-      }
-    }
-  </style>
+.hero-image {
+  border-radius: 26px;
+  border: 1px solid #f3d19c;
+  box-shadow: 0 18px 45px rgba(120, 53, 15, 0.15);
+}
+@media (max-width: 640px) {
+  .content h2 { font-size: 1.55rem; }
+  .content h3 { font-size: 1.25rem; }
+  .content p { font-size: 1rem; }
+}
+</style>
 </head>
 
 <body class="bg-[#f7f1e8] text-zinc-800 antialiased page-transition">
 
-  <header class="sticky top-0 z-50 border-b border-amber-200/70 bg-[#f7f1e8]/95 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-4">
-        <button 
-          id="menuBtn"
-          type="button"
-          class="pressable inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200 bg-white/80 text-zinc-800 shadow-sm hover:bg-amber-100 transition relative z-50"
-          aria-label="Buka menu"
-        >
-          <span id="menuIcon" class="text-3xl leading-none">☰</span>
-        </button>
-
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold text-zinc-900">
-            Rumah Tradisional Soppeng
-          </h1>
-          <p class="text-xs tracking-[0.25em] text-amber-700">
-            Bugis Soppeng
-          </p>
-        </div>
+<header class="sticky top-0 z-50 bg-[#f7f1e8]/95 backdrop-blur-md border-b border-amber-200">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-4">
+      <button id="menuBtn" type="button" class="pressable inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200 bg-white/80 text-zinc-800 shadow-sm hover:bg-amber-100 transition relative z-50" aria-label="Buka menu">
+        <span id="menuIcon" class="text-3xl leading-none">☰</span>
+      </button>
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-zinc-900">Rumah Adat Soppeng</h1>
+        <p class="text-xs tracking-[0.25em] text-amber-700">UPT Taman Budaya Benteng Somba Opu</p>
       </div>
-
-      <img 
-        src="assets/images/logo.png" 
-        alt="Logo Lembaga"
-        class="h-12 w-12 object-contain shrink-0"
-      >
     </div>
-  </header>
+    <img src="assets/images/logo.png" alt="Logo" class="h-12 w-12 object-contain">
+  </div>
+</header>
 
-  <div id="menuBackdrop" class="menu-backdrop"></div>
+<div id="menuBackdrop" class="menu-backdrop"></div>
 
-  <aside id="mobileMenu" class="side-menu">
-    <nav class="flex flex-col gap-3 text-sm font-semibold text-zinc-700">
-      <a href="#" class="menu-link">Beranda</a>
-      <a href="vtour.html" class="menu-link">Tur Virtual</a>
-      <a href="article.html" class="menu-link">Artikel Matematika</a>
-      <a href="projectivegeometry.html" class="menu-link">Projective Geometry</a>
-      <a href="model.html" class="menu-link">3D Desain</a>
-      <a href="videodrone.html" class="menu-link">Video Drone</a>
-    </nav>
-  </aside>
+<aside id="mobileMenu" class="side-menu">
+  <nav class="flex flex-col gap-3 text-sm">
+    <a href="index.html" class="menu-link">Artikel Rumah Adat</a>
+    <a href="vtour.html" class="menu-link">Tur Virtual</a>
+    <a href="3dmodel.html" class="menu-link">3D Desain</a>
+    <a href="videodrone.html" class="menu-link">Video Drone</a>
+  </nav>
+</aside>
 
   <section class="relative min-h-[88vh] flex items-center overflow-hidden">
     <img
       src="assets/images/depan rumah.jpg"
-      alt="Rumah Tradisional Soppeng – tampak utama"
+      alt="Rumah Adat Soppeng – tampak utama"
       class="absolute inset-0 h-full w-full object-cover scale-105"
     />
 
@@ -323,263 +393,286 @@
     <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
       <div class="max-w-4xl mx-auto text-center text-white py-20">
         <span class="inline-flex items-center rounded-full border border-amber-300/70 bg-black/10 px-5 py-2 text-xs sm:text-sm uppercase tracking-[0.2em] text-amber-200 shadow-lg mb-6">
-          Rumah Panggung Bugis
+          Kawasan Rumah Adat Benteng Somba Opu
         </span>
 
         <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-6">
-          Menjelajahi Rumah Tradisional Soppeng melalui Tur Virtual 360°
+          Menjelajahi Rumah Adat Soppeng melalui Tur Virtual 360°
         </h2>
 
         <p class="max-w-3xl mx-auto text-sm sm:text-base lg:text-lg text-stone-200 leading-7 sm:leading-8 mb-8 text-justify">
-          Jelajahi keindahan <strong>Rumah Adat Soppeng</strong> dalam tur virtual 360°. Rumah panggung khas Bugis ini dibangun dari kayu dengan deretan tiang penyangga yang kokoh dan atap pelana bertumpuk atau <em>timpa’ laja</em> sebagai ciri khasnya. Struktur rumah ini menggambarkan filosofi tiga lapisan kehidupan, yaitu <em>botting langi’</em> sebagai dunia atas, <em>ale kawa</em> sebagai dunia tengah, dan <em>awa bola</em> sebagai dunia bawah yang melambangkan hubungan harmonis antara manusia, alam, dan Sang Pencipta.
+          Jelajahi Rumah Adat Soppeng dalam tur virtual 360°. Rumah adat Soppeng yang berada dalam tradisi arsitektur Bugis merupakan representasi identitas budaya, sistem sosial, dan nilai kearifan lokal masyarakat Soppeng. Bangunan ini menampilkan karakter rumah panggung Bugis yang berkaitan dengan tradisi <em>mappatettong bola</em>, peran <em>sanro bola</em>, tata ruang vertikal-horizontal, serta ornamen yang mencerminkan nilai historis dan filosofis masyarakat Bugis.
         </p>
 
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <a href="vtour.html"
-             class="pressable inline-flex items-center justify-center rounded-xl bg-amber-700 px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-xl shadow-amber-900/20 transition duration-300 hover:bg-amber-800 hover:-translate-y-0.5">
-            Masuk ke Tur Virtual
-          </a>
+        <div class="hero-carousel-wrap" aria-label="Fitur eksplorasi Rumah Adat Soppeng">
+          <button id="prevHeroCard" class="hero-card-arrow" type="button" aria-label="Card sebelumnya">‹</button>
+          <button id="nextHeroCard" class="hero-card-arrow" type="button" aria-label="Card berikutnya">›</button>
 
-          <a href="article.html"
-             class="pressable inline-flex items-center justify-center rounded-xl border border-amber-200 px-7 py-3.5 text-sm sm:text-base font-semibold text-amber-100 transition duration-300 hover:bg-white hover:text-zinc-900">
-            Baca Artikel Matematika
-          </a>
+          <div class="hero-carousel-container">
+            <div id="heroCardCarousel" class="relative h-full">
+
+              <a href="vtour.html" class="hero-carousel-card" data-index="0">
+                <div class="icon-box">🧭</div>
+                <h4>Jelajah Virtual Tour</h4>
+                <p>Masuki tur virtual 360° untuk melihat suasana dan bagian-bagian Rumah Adat Soppeng secara interaktif.</p>
+                <span>Masuk Tur</span>
+              </a>
+
+              <a href="3dmodel.html" class="hero-carousel-card" data-index="1">
+                <div class="icon-box">🏗️</div>
+                <h4>Model 3D</h4>
+                <p>Lihat bentuk Rumah Adat Soppeng melalui model 3D agar detail struktur bangunan lebih mudah diamati.</p>
+                <span>Lihat Model</span>
+              </a>
+
+              <a href="videodrone.html" class="hero-carousel-card" data-index="2">
+                <div class="icon-box">🎥</div>
+                <h4>Video Drone</h4>
+                <p>Tonton tampilan Rumah Adat Soppeng dari sudut pandang udara untuk memahami bentuk kawasan secara menyeluruh.</p>
+                <span>Lihat Video</span>
+              </a>
+
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <main class="py-16 sm:py-20">
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-        <p class="text-sm uppercase tracking-[0.25em] text-amber-700 mb-3">
-          Eksplorasi Utama
-        </p>
 
-        <h3 class="text-3xl sm:text-4xl font-bold text-zinc-900 mb-4 leading-tight">
-          Jelajahi Lebih Jauh Rumah Tradisional Soppeng dari Perspektif Matematika
-        </h3>
+<main class="max-w-5xl mx-auto px-6 py-12 content">
 
-        <p class="text-zinc-600 leading-7 sm:leading-8 text-justify">
-          Setiap fitur dirancang untuk membantu pengunjung memahami keterkaitan antara budaya Bugis Soppeng, arsitektur rumah panggung, susunan ruang tradisional, dan konsep matematika seperti geometri, proporsi, simetri, keteraturan struktur, serta relasi visual bangunan.
-        </p>
-      </div>
+  <section class="text-center mb-14">
+    <p class="inline-flex items-center justify-center rounded-full border border-amber-500 px-5 py-2 text-sm md:text-base font-semibold tracking-[0.25em] text-amber-800 mb-6 text-center">
+      ARTIKEL BUDAYA RUMAH ADAT SOPPENG
+    </p>
 
-      <div class="relative max-w-6xl mx-auto">
-        <button id="prevCard"
-          class="absolute left-[-20px] top-1/2 -translate-y-1/2 z-10 h-14 w-14 rounded-full bg-white border border-amber-300 shadow-md text-2xl text-amber-700 hover:bg-amber-100 transition">
-          ‹
-        </button>
+    <h1 class="text-4xl md:text-6xl font-extrabold text-amber-900 leading-tight mb-6">
+      Rumah Adat Soppeng
+    </h1>
 
-        <button id="nextCard"
-          class="absolute right-[-20px] top-1/2 -translate-y-1/2 z-10 h-14 w-14 rounded-full bg-white border border-amber-300 shadow-md text-2xl text-amber-700 hover:bg-amber-100 transition">
-          ›
-        </button>
+    <p class="text-lg md:text-xl text-amber-800 max-w-4xl mx-auto leading-relaxed text-center">
+      Mengenal sejarah, asal-usul, filosofi, ciri arsitektur, dan fungsi Rumah Adat Soppeng sebagai warisan budaya Bugis Sulawesi Selatan.
+    </p>
 
-        <div class="relative overflow-hidden carousel-container">
-          <div id="cardCarousel" class="relative h-full">
-
-            <a href="vtour.html" class="carousel-card" data-index="0">
-              <div class="icon-box">🧭</div>
-              <h4>Tur Virtual</h4>
-              <p>Masuki panorama 360° Rumah Tradisional Soppeng dan jelajahi seluruh titik orientasi.</p>
-              <span>Masuk Tur</span>
-            </a>
-
-            <a href="article.html" class="carousel-card" data-index="1">
-              <div class="icon-box">📘</div>
-              <h4>Artikel Matematika</h4>
-              <p>Pahami konsep geometri, proporsi, dan struktur numerik pada Rumah Tradisional Soppeng.</p>
-              <span>Baca Artikel</span>
-            </a>
-
-            <a href="projectivegeometry.html" class="carousel-card" data-index="2">
-              <div class="icon-box">📐</div>
-              <h4>Projective Geometry</h4>
-              <p>Pelajari Projective Geometry dari Rumah Tradisional Soppeng melalui bentuk dan perspektif bangunannya.</p>
-              <span>Pelajari</span>
-            </a>
-
-            <a href="model.html" class="carousel-card" data-index="3">
-              <div class="icon-box">🏗️</div>
-              <h4>3D Desain</h4>
-              <p>Lihat model 3D Rumah Tradisional Soppeng untuk detail konstruksi autentik.</p>
-              <span>Lihat Model</span>
-            </a>
-
-            <a href="videodrone.html" class="carousel-card" data-index="4">
-              <div class="icon-box">🎥</div>
-              <h4>Video Drone</h4>
-              <p>Tonton video drone Rumah Tradisional Soppeng dari sudut pandang udara.</p>
-              <span>Lihat Video</span>
-            </a>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-20">
-      <div class="rounded-[30px] border border-amber-100 bg-white p-8 shadow-sm max-w-4xl mx-auto">
-        <p class="text-sm uppercase tracking-[0.2em] text-amber-700 mb-3">
-          Tentang Rumah Adat Soppeng
-        </p>
-
-        <h3 class="text-3xl sm:text-4xl font-bold text-zinc-900 mb-5 leading-tight">
-          Rumah Adat Soppeng sebagai Media Pembelajaran Berbasis Etnomatematika
-        </h3>
-
-        <p class="text-zinc-600 leading-7 sm:leading-8 mb-5 text-justify">
-          <strong>Rumah Adat Soppeng</strong> merupakan rumah tradisional masyarakat Bugis di Kabupaten Soppeng, Sulawesi Selatan. Rumah ini berbentuk <em>rumah panggung</em> yang dibangun menggunakan bahan kayu dengan struktur tiang-balok yang presisi. Dari tampak depan, bangunan ini menonjolkan bentuk simetris dan atap pelana khas yang disebut <em>timpa’ laja</em>.
-        </p>
-
-        <p class="text-zinc-600 leading-7 sm:leading-8 mb-5 text-justify">
-          Secara arsitektural, rumah adat ini dirancang berdasarkan filosofi pembagian ruang vertikal yang merepresentasikan tiga lapisan kehidupan, yaitu <em>botting langi’</em> atau dunia atas, <em>ale kawa</em> atau dunia tengah, dan <em>awa bola</em> atau dunia bawah. Masing-masing bagian memiliki fungsi berbeda namun saling melengkapi, menggambarkan keteraturan serta keseimbangan antara manusia, alam, dan Sang Pencipta.
-        </p>
-
-        <p class="text-zinc-600 leading-7 sm:leading-8 text-justify">
-          Selain fungsi tempat tinggal, rumah adat Soppeng juga mencerminkan nilai sosial dan spiritual masyarakat Bugis. Tiang utamanya atau <em>posi’ bola</em> dianggap sebagai pusat kehidupan rumah, sementara bagian-bagian seperti jendela, tangga, dan atap dirancang dengan memperhatikan prinsip geometri, kesimetrian, serta proporsi yang harmonis. Desain ini menjadi wujud nyata penerapan <strong>etnomatematika</strong> dalam kebudayaan lokal.
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="mt-20 bg-zinc-900 text-zinc-300">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-3 text-sm">
-      <p>© 2025 · Tur Virtual Rumah Tradisional Soppeng</p>
-
-      <p>
-        <a 
-          href="https://rifanarrifki1179-dev.github.io/benteng_somba_opu/" 
-          target="_blank"
-          class="text-amber-400 hover:text-amber-300 underline underline-offset-4 transition"
-        >
-          Benteng Somba Opu
-        </a>
-      </p>
+    <div class="mt-8">
+      <img src="assets/images/depan rumah.jpg" alt="Rumah Adat Soppeng" class="hero-image w-full max-h-[460px] object-cover">
     </div>
-  </footer>
+  </section>
 
-  <div id="pageOverlay" class="page-overlay"></div>
+  <h2>1. Pendahuluan</h2>
+  <p>Indonesia memiliki keragaman budaya yang sangat tinggi, salah satunya tercermin dalam bentuk rumah adat. Rumah adat tidak hanya berfungsi sebagai tempat tinggal, tetapi juga sebagai representasi nilai sosial, budaya, dan filosofi masyarakat setempat. Oleh karena itu, rumah adat menjadi objek kajian penting dalam bidang antropologi, arsitektur, serta pendidikan berbasis kearifan lokal.</p>
+  <p>Pada masyarakat Bugis di Soppeng, rumah adat memiliki makna yang kompleks karena berkaitan dengan sistem sosial, tradisi, serta kepercayaan masyarakat. Rumah adat Bugis tidak hanya dipahami sebagai hunian fisik, tetapi juga sebagai bagian dari sistem budaya yang diwariskan secara turun-temurun (Syarif, 2020).</p>
+  <p>Dalam perkembangan kajian modern, rumah adat Bugis juga dimanfaatkan sebagai sumber pembelajaran kontekstual dan penelitian multidisipliner, seperti kajian arsitektur, sosial, hingga etnomatematika. Hal ini terlihat dari penelitian yang mengkaji tradisi pembangunan rumah atau <em>mappatettong bola</em> serta struktur ruang dan ornamen rumah adat (Hatta &amp; Ekomadyo, 2020; Jayadi et al., 2024).</p>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const body = document.body;
-      const overlay = document.getElementById("pageOverlay");
+  <h2>2. Latar Belakang Sejarah</h2>
+  <p>Kabupaten Soppeng merupakan salah satu wilayah penting dalam sejarah peradaban masyarakat Bugis di Sulawesi Selatan. Wilayah ini sejak masa lampau telah berkembang sebagai bagian dari sistem kerajaan tradisional yang memiliki struktur sosial, politik, dan budaya yang terorganisir dengan baik. Dalam konteks sejarah Sulawesi Selatan, Soppeng dikenal sebagai salah satu wilayah yang berada dalam jaringan kerajaan Bugis yang memiliki hubungan erat dengan kerajaan-kerajaan lain di kawasan Ajatappareng maupun Luwu (Syarif, 2020).</p>
+  <p>Salah satu aspek penting dalam sejarah Soppeng adalah keberadaan sistem pemerintahan tradisional yang berbasis pada struktur sosial masyarakat Bugis. Dalam sistem ini, masyarakat terbagi menjadi beberapa lapisan sosial, seperti golongan bangsawan atau <em>arung</em>, kelompok menengah, hingga masyarakat biasa. Struktur sosial tersebut tidak hanya berpengaruh pada sistem pemerintahan, tetapi juga tercermin dalam budaya material, khususnya dalam bentuk arsitektur rumah adat (Syarif, 2020). Rumah adat menjadi simbol status sosial, di mana semakin tinggi kedudukan seseorang dalam masyarakat, maka semakin kompleks dan megah pula rumah yang dimiliki.</p>
+  <p>Dalam perkembangan sejarahnya, rumah adat di Soppeng tidak dapat dipisahkan dari tradisi pembangunan rumah Bugis yang dikenal dengan istilah <em>mappatettong bola</em>. Tradisi ini bukan hanya sekadar proses mendirikan bangunan, tetapi juga merupakan rangkaian kegiatan adat yang melibatkan berbagai unsur masyarakat, termasuk tokoh adat, tukang, dan ahli spiritual atau <em>sanro bola</em>. Keberadaan tradisi ini menunjukkan bahwa rumah adat memiliki dimensi sosial dan spiritual yang sangat kuat dalam kehidupan masyarakat Bugis (Hatta &amp; Ekomadyo, 2020).</p>
+  <p>Pada masa kerajaan, rumah adat memiliki fungsi yang sangat strategis. Rumah tidak hanya digunakan sebagai tempat tinggal, tetapi juga sebagai pusat pemerintahan lokal, tempat musyawarah adat, serta lokasi pelaksanaan upacara-upacara tradisional. Hal ini menunjukkan bahwa rumah adat berperan sebagai pusat aktivitas sosial dan politik dalam masyarakat Bugis tradisional. Dalam konteks ini, rumah adat menjadi simbol kekuasaan sekaligus representasi legitimasi sosial bagi pemiliknya (Hatta &amp; Sudradjat, 2020).</p>
+  <p>Seiring dengan perkembangan waktu, fungsi rumah adat di Soppeng mengalami perubahan. Jika pada masa lalu rumah adat berfungsi sebagai pusat kekuasaan, maka pada masa sekarang rumah adat lebih banyak difungsikan sebagai warisan budaya yang dilestarikan. Transformasi ini juga sejalan dengan meningkatnya kesadaran masyarakat dan pemerintah terhadap pentingnya pelestarian budaya lokal. Rumah adat kini tidak hanya menjadi objek tinggal, tetapi juga menjadi objek penelitian, pendidikan, serta pariwisata budaya (Sulfitri et al., 2024).</p>
+  <p>Selain itu, beberapa rumah adat di Soppeng seperti Sao Mario menjadi bukti nyata keberlanjutan arsitektur tradisional Bugis hingga saat ini. Rumah adat tersebut masih mempertahankan bentuk, struktur, dan tata ruang tradisional yang mencerminkan nilai-nilai budaya masa lalu. Keberadaan rumah adat ini juga menjadi objek kajian arsitektur yang menunjukkan keterkaitan antara ruang, budaya, dan lingkungan dalam masyarakat Bugis (Sir et al., 2024; Lukmiati, 2024).</p>
+  <p>Dengan demikian, latar belakang sejarah rumah adat Soppeng menunjukkan bahwa keberadaan rumah adat tidak dapat dipisahkan dari dinamika sejarah kerajaan Bugis, struktur sosial masyarakat, serta perkembangan budaya lokal yang terus bertransformasi dari masa ke masa. Rumah adat tidak hanya menjadi bukti sejarah, tetapi juga menjadi identitas budaya yang merepresentasikan nilai-nilai kehidupan masyarakat Bugis hingga saat ini.</p>
 
-      const menuBtn = document.getElementById("menuBtn");
-      const menuIcon = document.getElementById("menuIcon");
-      const mobileMenu = document.getElementById("mobileMenu");
-      const menuBackdrop = document.getElementById("menuBackdrop");
+  <h2>3. Asal Usul Rumah Adat</h2>
+  <p>Rumah adat di Soppeng berasal dari tradisi arsitektur masyarakat Bugis yang berkembang secara turun-temurun. Dalam budaya Bugis, rumah tidak hanya berfungsi sebagai tempat tinggal, tetapi juga sebagai simbol identitas sosial dan budaya masyarakat.</p>
+  <p>Dalam proses pembangunannya, masyarakat Bugis mengenal tradisi <em>mappatettong bola</em>, yaitu proses mendirikan rumah yang melibatkan berbagai aktor sosial dalam masyarakat. Tradisi ini menunjukkan bahwa pembangunan rumah tidak hanya bersifat teknis, tetapi juga sosial dan budaya (Hatta &amp; Ekomadyo, 2020).</p>
+  <p>Selain itu, terdapat peran penting <em>sanro bola</em>, yaitu tokoh yang berperan dalam menentukan waktu, arah, serta tata cara pembangunan rumah berdasarkan nilai budaya dan kepercayaan masyarakat (Hatta &amp; Sudradjat, 2020).</p>
+  <p>Rumah adat Bugis juga dibedakan berdasarkan status sosial, yaitu rumah bangsawan dan rumah masyarakat biasa. Perbedaan ini terlihat pada ukuran, struktur, serta ornamen yang digunakan.</p>
 
-      if (menuBtn && mobileMenu && menuIcon && menuBackdrop) {
-        menuBtn.addEventListener("click", (e) => {
+  <h2>4. Makna Budaya dan Filosofi</h2>
+  <p>Rumah adat Bugis di Soppeng mengandung nilai filosofis yang mendalam. Salah satu konsep utama adalah pembagian ruang secara vertikal menjadi tiga bagian, yaitu:</p>
+  <div class="box">
+    <ul>
+      <li><strong>Rakkeang</strong> atau bagian atas sebagai simbol hubungan dengan Tuhan.</li>
+      <li><strong>Ale bola</strong> atau bagian tengah sebagai ruang kehidupan manusia.</li>
+      <li><strong>Awa bola</strong> atau bagian bawah sebagai simbol hubungan dengan alam.</li>
+    </ul>
+  </div>
+  <p>Konsep ini mencerminkan pandangan hidup masyarakat Bugis yang menekankan keseimbangan antara manusia, alam, dan spiritualitas (Syarif, 2020).</p>
+  <p>Selain itu, tata ruang rumah juga diatur secara horizontal berdasarkan fungsi sosial dan aktivitas penghuninya (Sulfitri et al., 2024).</p>
+  <p>Ragam hias pada rumah adat juga memiliki makna simbolik yang berkembang dan mengalami transformasi dari waktu ke waktu, seperti motif flora, fauna, dan geometris yang mencerminkan nilai budaya masyarakat (Jayadi et al., 2024).</p>
+
+  <h2>5. Ciri Khas Arsitektur Rumah Adat</h2>
+  <div class="article-card">
+    <h3>5.1 Bentuk Rumah Panggung</h3>
+    <p>Rumah adat dibangun dalam bentuk panggung sebagai bentuk adaptasi terhadap lingkungan serta untuk menjaga kenyamanan dan keamanan penghuni.</p>
+  </div>
+  <div class="article-card">
+    <h3>5.2 Material Bangunan</h3>
+    <p>Material utama yang digunakan adalah kayu berkualitas tinggi yang tahan lama dan sesuai dengan kondisi lingkungan.</p>
+  </div>
+  <div class="article-card">
+    <h3>5.3 Struktur dan Tata Ruang</h3>
+    <p>Rumah memiliki pembagian ruang vertikal dan horizontal yang jelas sesuai fungsi sosialnya (Sulfitri et al., 2024).</p>
+  </div>
+  <div class="article-card">
+    <h3>5.4 Bukaan dan Sirkulasi</h3>
+    <p>Sistem bukaan pada rumah adat Bugis dirancang untuk mendukung pencahayaan dan sirkulasi udara yang baik, sekaligus menyesuaikan dengan kondisi iklim tropis (Marwati &amp; Andriani, 2017).</p>
+  </div>
+  <div class="article-card">
+    <h3>5.5 Peran Sanro Bola</h3>
+    <p>Dalam pembangunan rumah terdapat peran <em>sanro bola</em> yang menentukan aspek teknis dan spiritual dalam proses pembangunan (Hatta &amp; Sudradjat, 2020).</p>
+  </div>
+  <div class="article-card">
+    <h3>5.6 Ragam Hias</h3>
+    <p>Ornamen rumah adat memiliki nilai estetika sekaligus simbolik yang mencerminkan identitas budaya Bugis serta mengalami transformasi sesuai perkembangan zaman (Jayadi et al., 2024).</p>
+  </div>
+  <div class="article-card">
+    <h3>5.7 Karakteristik Khusus Sao Mario</h3>
+    <p>Rumah adat seperti Sao Mario di Soppeng menunjukkan karakteristik arsitektur tradisional Bugis yang masih terjaga, baik dari segi bentuk, struktur, maupun tata ruangnya (Sir et al., 2024; Lukmiati, 2024).</p>
+  </div>
+
+  <h2>6. Fungsi Rumah Adat</h2>
+  <p>Rumah adat di Soppeng memiliki berbagai fungsi yang menunjukkan perannya dalam kehidupan masyarakat Bugis, baik pada masa lalu maupun masa sekarang.</p>
+  <div class="box">
+    <ul>
+      <li><strong>Fungsi tradisional:</strong> sebagai tempat tinggal dan pusat kegiatan adat.</li>
+      <li><strong>Fungsi sosial dan budaya:</strong> sebagai tempat interaksi masyarakat dan simbol identitas budaya.</li>
+      <li><strong>Fungsi edukatif:</strong> sebagai sumber pembelajaran budaya dan objek kajian arsitektur.</li>
+      <li><strong>Fungsi pelestarian:</strong> sebagai warisan budaya, objek wisata, dan objek penelitian (Lukmiati, 2024).</li>
+    </ul>
+  </div>
+
+  <h2>7. Kesimpulan</h2>
+  <p>Rumah adat di Soppeng merupakan warisan budaya yang memiliki nilai sejarah, filosofi, dan arsitektur yang tinggi. Keberadaannya mencerminkan sistem sosial, kepercayaan, serta kearifan lokal masyarakat Bugis.</p>
+  <p>Dengan adanya tradisi seperti <em>mappatettong bola</em>, peran <em>sanro bola</em>, serta perkembangan ragam hias dan tata ruang, rumah adat tidak hanya dipahami sebagai bangunan fisik, tetapi juga sebagai bagian dari sistem budaya yang kompleks. Oleh karena itu, pelestarian rumah adat menjadi sangat penting untuk menjaga identitas budaya serta sebagai sumber pembelajaran bagi generasi mendatang.</p>
+
+  <h2>8. Daftar Pustaka</h2>
+  <ul class="references">
+    <li>Hatta, A. J., &amp; Ekomadyo, A. S. (2020). Relasi jejaring aktor masyarakat suku Bugis Soppeng dalam tradisi mendirikan rumah (Mappatettong Bola). <em>Jurnal Arsitektur ARCADE</em>. http://jurnal.universitaskebangsaan.ac.id/index.php/arcade</li>
+    <li>Hatta, A. J., &amp; Sudradjat, I. (2020). Peran sanro bola dalam tradisi membangun rumah tradisional Bugis di Kabupaten Soppeng. <em>ARTEKS: Jurnal Teknik Arsitektur</em>. https://doi.org/10.30822/arteks.v5i1.119</li>
+    <li>Jayadi, K., Suyudi, M., &amp; Akmal, M. S. (2024). Transformasi motif ragam hias pada rumah tradisional Bugis di Kabupaten Bone, Soppeng dan Wajo. <em>Innovative: Journal of Social Science Research</em>, 4(6), 3498–3512. https://doi.org/10.31004/innovative.v4i6.16400</li>
+    <li>Lukmiati, L. (2024). <em>Perencanaan lanskap kawasan rumah adat Sao Mario Kecamatan Marioriawa Kabupaten Soppeng</em> (Skripsi, Universitas Hasanuddin).</li>
+    <li>Marwati, M., &amp; Andriani, S. (2017). Tipologi bukaan pada rumah tradisional Bugis di Benteng Somba Opu Makassar. <em>Nature: National Academic Journal of Architecture</em>, 4(2), 107–120. https://doi.org/10.24252/nature.v4i2a3</li>
+    <li>Sir, M. M., et al. (2024). Karakteristik arsitektur rumah adat Sao Mario di Soppeng. Universitas Hasanuddin. http://repository.unhas.ac.id:443/id/eprint/44014</li>
+    <li>Sulfitri, N. A., Syam, S., &amp; Sir, M. M. (2024). Tata ruang vertikal-horizontal rumah adat Sao Mario di Soppeng Sulawesi Selatan. <em>Prosiding Temu Ilmiah IPLBI</em>. https://doi.org/10.32315/ti.12.b041</li>
+    <li>Syarif, S. (2020). <em>Konstruksi nilai-nilai kearifan lokal arsitektur tradisional Bugis Soppeng</em> (Disertasi, Universitas Hasanuddin). http://repository.unhas.ac.id:443/id/eprint/5512</li>
+  </ul>
+
+</main>
+
+<footer class="mt-20 bg-zinc-900 text-zinc-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-3 text-sm">
+    <p>© 2025 · Rumah Adat Soppeng</p>
+    <p>
+      <a href="https://rifanarrifki1179-dev.github.io/benteng_somba_opu/" target="_blank" class="text-amber-400 hover:text-amber-300 underline underline-offset-4 transition">
+        Benteng Somba Opu
+      </a>
+    </p>
+  </div>
+</footer>
+
+<div id="pageOverlay" class="page-overlay"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const body = document.body;
+  const overlay = document.getElementById("pageOverlay");
+  const menuBtn = document.getElementById("menuBtn");
+  const menuIcon = document.getElementById("menuIcon");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const menuBackdrop = document.getElementById("menuBackdrop");
+
+  if (menuBtn && mobileMenu && menuIcon && menuBackdrop) {
+    menuBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      mobileMenu.classList.toggle("open");
+      menuBackdrop.classList.toggle("open");
+      body.classList.toggle("menu-open");
+      menuIcon.textContent = mobileMenu.classList.contains("open") ? "×" : "☰";
+    });
+
+    menuBackdrop.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuBackdrop.classList.remove("open");
+      body.classList.remove("menu-open");
+      menuIcon.textContent = "☰";
+    });
+  }
+
+
+
+  const heroCards = document.querySelectorAll(".hero-carousel-card");
+  const prevHeroBtn = document.getElementById("prevHeroCard");
+  const nextHeroBtn = document.getElementById("nextHeroCard");
+  let activeHeroIndex = 0;
+
+  function updateHeroCarousel() {
+    heroCards.forEach((card, index) => {
+      card.classList.remove("is-active", "is-left", "is-right", "is-hidden");
+      const total = heroCards.length;
+      const leftIndex = (activeHeroIndex - 1 + total) % total;
+      const rightIndex = (activeHeroIndex + 1) % total;
+
+      if (index === activeHeroIndex) {
+        card.classList.add("is-active");
+      } else if (index === leftIndex) {
+        card.classList.add("is-left");
+      } else if (index === rightIndex) {
+        card.classList.add("is-right");
+      } else {
+        card.classList.add("is-hidden");
+      }
+    });
+  }
+
+  if (heroCards.length > 0 && prevHeroBtn && nextHeroBtn) {
+    nextHeroBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      activeHeroIndex = (activeHeroIndex + 1) % heroCards.length;
+      updateHeroCarousel();
+    });
+
+    prevHeroBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      activeHeroIndex = (activeHeroIndex - 1 + heroCards.length) % heroCards.length;
+      updateHeroCarousel();
+    });
+
+    heroCards.forEach((card, index) => {
+      card.addEventListener("click", (e) => {
+        if (index !== activeHeroIndex) {
           e.preventDefault();
           e.stopPropagation();
-
-          mobileMenu.classList.toggle("open");
-          menuBackdrop.classList.toggle("open");
-          body.classList.toggle("menu-open");
-
-          menuIcon.textContent = mobileMenu.classList.contains("open") ? "×" : "☰";
-        });
-
-        menuBackdrop.addEventListener("click", () => {
-          mobileMenu.classList.remove("open");
-          menuBackdrop.classList.remove("open");
-          body.classList.remove("menu-open");
-          menuIcon.textContent = "☰";
-        });
-      }
-
-      const cards = document.querySelectorAll(".carousel-card");
-      const prevBtn = document.getElementById("prevCard");
-      const nextBtn = document.getElementById("nextCard");
-
-      let activeIndex = 0;
-
-      function updateCarousel() {
-        cards.forEach((card, index) => {
-          card.classList.remove("is-active", "is-left", "is-right", "is-hidden");
-
-          const total = cards.length;
-          const leftIndex = (activeIndex - 1 + total) % total;
-          const rightIndex = (activeIndex + 1) % total;
-
-          if (index === activeIndex) {
-            card.classList.add("is-active");
-          } else if (index === leftIndex) {
-            card.classList.add("is-left");
-          } else if (index === rightIndex) {
-            card.classList.add("is-right");
-          } else {
-            card.classList.add("is-hidden");
-          }
-        });
-      }
-
-      if (nextBtn && prevBtn && cards.length > 0) {
-        nextBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          activeIndex = (activeIndex + 1) % cards.length;
-          updateCarousel();
-        });
-
-        prevBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          activeIndex = (activeIndex - 1 + cards.length) % cards.length;
-          updateCarousel();
-        });
-
-        cards.forEach((card, index) => {
-          card.addEventListener("click", (e) => {
-            if (index !== activeIndex) {
-              e.preventDefault();
-              e.stopPropagation();
-              activeIndex = index;
-              updateCarousel();
-            }
-          });
-        });
-
-        updateCarousel();
-      }
-
-      const links = document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])');
-
-      links.forEach(link => {
-        link.addEventListener("click", function (e) {
-          const href = this.getAttribute("href");
-
-          if (!href || href.startsWith("javascript:")) return;
-
-          if (this.classList.contains("carousel-card")) {
-            const index = Number(this.dataset.index);
-            if (index !== activeIndex) return;
-          }
-
-          e.preventDefault();
-
-          body.classList.add("is-leaving");
-          if (overlay) overlay.classList.add("is-active");
-
-          setTimeout(() => {
-            window.location.href = href;
-          }, 420);
-        });
-      });
-
-      window.addEventListener("pageshow", () => {
-        body.classList.remove("is-leaving");
-        body.classList.remove("menu-open");
-        if (overlay) overlay.classList.remove("is-active");
+          activeHeroIndex = index;
+          updateHeroCarousel();
+        }
       });
     });
-  </script>
+
+    updateHeroCarousel();
+  }
+
+  const links = document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])');
+  links.forEach(link => {
+    link.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      if (!href || href.startsWith("javascript:")) return;
+
+      if (this.classList.contains("hero-carousel-card")) {
+        const index = Number(this.dataset.index);
+        if (index !== activeHeroIndex) return;
+      }
+
+      e.preventDefault();
+      body.classList.add("is-leaving");
+      if (overlay) overlay.classList.add("is-active");
+      setTimeout(() => { window.location.href = href; }, 420);
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    body.classList.remove("is-leaving");
+    body.classList.remove("menu-open");
+    if (overlay) overlay.classList.remove("is-active");
+  });
+});
+</script>
 
 </body>
 </html>
